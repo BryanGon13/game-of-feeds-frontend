@@ -34,7 +34,10 @@ export const routes: RouteObject[] = [
           { path: 'profiles/:profileId/edit', lazy: page(() => import('@/pages/ProfileEditPage')) },
           // Design-token reference page, only while developing
           ...(import.meta.env.DEV
-            ? [{ path: 'dev/foundations', lazy: page(() => import('@/pages/DevFoundationsPage')) }]
+            ? [
+                { path: 'dev/foundations', lazy: page(() => import('@/pages/DevFoundationsPage')) },
+                { path: 'dev/components', lazy: page(() => import('@/pages/DevComponentsPage')) },
+              ]
             : []),
           { path: '*', element: <NotFoundPage /> },
         ],
