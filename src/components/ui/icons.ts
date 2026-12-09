@@ -18,6 +18,7 @@ export {
   LogOut as LogOutIcon,
   MessageCircle as CommentIcon,
   Pencil as EditIcon,
+  Plus as PlusIcon,
   Search as SearchIcon,
   Send as ShareIcon,
   Shield as ShieldIcon,
