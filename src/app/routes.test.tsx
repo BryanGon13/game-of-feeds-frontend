@@ -53,7 +53,8 @@ describe('routes', () => {
 
     expect(within(nav).getByRole('link', { name: 'Home' })).toHaveAttribute('aria-current', 'page')
 
-    await user.click(within(nav).getByRole('link', { name: 'Liked' }))
+    // "Liked" only appears once we know the user is signed in
+    await user.click(await within(nav).findByRole('link', { name: 'Liked' }))
 
     expect(await screen.findByRole('heading', { name: 'Liked' })).toBeInTheDocument()
     expect(router.state.location.pathname).toBe('/liked')
