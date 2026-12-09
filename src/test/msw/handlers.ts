@@ -1,5 +1,5 @@
 import { http, HttpResponse } from 'msw'
-import { currentUser, houses, paginated, posts } from '@/test/fixtures'
+import { comments, currentUser, houses, paginated, posts, profile } from '@/test/fixtures'
 
 /**
  * Default fake API answers used by every test.
@@ -10,4 +10,7 @@ export const handlers = [
   http.post('/api/dj-rest-auth/token/refresh/', () => HttpResponse.json({})),
   http.get('/api/houses/', () => HttpResponse.json(paginated(houses))),
   http.get('/api/posts/', () => HttpResponse.json(paginated(posts))),
+  http.get('/api/posts/:id/', () => HttpResponse.json(posts[0])),
+  http.get('/api/profiles/:id/', () => HttpResponse.json(profile)),
+  http.get('/api/comments/', () => HttpResponse.json(paginated(comments))),
 ]
