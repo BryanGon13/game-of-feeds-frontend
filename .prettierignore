@@ -1,0 +1,8 @@
+dist
+coverage
+node_modules
+package-lock.json
+
+# Old v1 docs, rewritten in the README ticket
+README.md
+.github/ISSUE_TEMPLATE
