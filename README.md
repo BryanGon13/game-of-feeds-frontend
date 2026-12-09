@@ -1,7 +1,11 @@
 # Game of Feeds
 
 
-[**Link to the live website**](https://game-of-feeds-frontend-cf67b44b0611.herokuapp.com/)
+**Live site (v1):** [game-of-feeds-phi.vercel.app](https://game-of-feeds-phi.vercel.app)
+
+**v2 preview — rebuild in progress (Vite, React 19, TypeScript, Tailwind):** [game-of-feeds-git-v2-bryan-b11a.vercel.app](https://game-of-feeds-git-v2-bryan-b11a.vercel.app). Follow the work on the [project board](https://github.com/users/BryanGon13/projects) and in the [pull requests](https://github.com/BryanGon13/game-of-feeds-frontend/pulls?q=is%3Apr+base%3Av2).
+
+> The first load can take up to a minute while the free API server wakes up.
 
 
 # Project Overview
