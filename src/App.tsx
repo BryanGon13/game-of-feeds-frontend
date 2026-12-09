@@ -1,8 +1,11 @@
-import DevFoundationsPage from '@/pages/DevFoundationsPage'
+import { createBrowserRouter } from 'react-router'
+import { RouterProvider } from 'react-router/dom'
+import { routes } from '@/app/routes'
 
-// Temporary: shows the design tokens until routing is added (M1 · routing ticket)
+const router = createBrowserRouter(routes)
+
 function App() {
-  return <DevFoundationsPage />
+  return <RouterProvider router={router} />
 }
 
 export default App
