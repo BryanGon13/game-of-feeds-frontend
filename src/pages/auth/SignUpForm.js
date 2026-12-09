@@ -28,7 +28,7 @@ const SignUpForm = () => {
         event.preventDefault();
         try {
             await axios.post(
-                'https://game-of-feeds-50ff6d853852.herokuapp.com/dj-rest-auth/registration/',
+                '/dj-rest-auth/registration/',
                 signUpData,
                 { withCredentials: true }
             );
