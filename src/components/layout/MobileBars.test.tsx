@@ -1,9 +1,8 @@
 import { screen, within } from '@testing-library/react'
-import { http, HttpResponse } from 'msw'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { describe, expect, it } from 'vitest'
 import { routes } from '@/app/routes'
-import { server } from '@/test/msw/server'
+import { signedOut } from '@/test/auth'
 import { renderWithProviders } from '@/test/render'
 
 function renderApp(path = '/') {
@@ -14,13 +13,6 @@ function renderApp(path = '/') {
 /** The layout loads lazily, so wait for the bars before looking inside them */
 const findTabBar = () => screen.findByRole('navigation', { name: 'Tabs' })
 const findTopBar = () => screen.findByRole('banner')
-
-function signedOut() {
-  server.use(
-    http.get('/api/dj-rest-auth/user/', () => new HttpResponse(null, { status: 401 })),
-    http.post('/api/dj-rest-auth/token/refresh/', () => new HttpResponse(null, { status: 401 })),
-  )
-}
 
 const tabNames = (tabBar: HTMLElement) =>
   within(tabBar)

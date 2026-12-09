@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react'
 import type { RouteObject } from 'react-router'
 import { AppLayout } from '@/components/layout/AppLayout'
+import { RedirectIfSignedIn, RequireAuth } from '@/app/guards'
 import { AuthLayout } from '@/components/layout/AuthLayout'
 import { PageLoader } from '@/components/layout/PageLoader'
 import ErrorPage from '@/pages/ErrorPage'
@@ -23,15 +24,25 @@ export const routes: RouteObject[] = [
       {
         element: <AppLayout />,
         children: [
+          // Anyone can browse these
           { index: true, lazy: page(() => import('@/pages/FeedPage')) },
-          { path: 'following', lazy: page(() => import('@/pages/FollowingPage')) },
-          { path: 'liked', lazy: page(() => import('@/pages/LikedPage')) },
           { path: 'houses', lazy: page(() => import('@/pages/HousesPage')) },
-          { path: 'posts/new', lazy: page(() => import('@/pages/PostCreatePage')) },
           { path: 'posts/:postId', lazy: page(() => import('@/pages/PostDetailPage')) },
-          { path: 'posts/:postId/edit', lazy: page(() => import('@/pages/PostEditPage')) },
           { path: 'profiles/:profileId', lazy: page(() => import('@/pages/ProfilePage')) },
-          { path: 'profiles/:profileId/edit', lazy: page(() => import('@/pages/ProfileEditPage')) },
+          // These need an account; signed-out visitors are sent to sign in
+          {
+            element: <RequireAuth />,
+            children: [
+              { path: 'following', lazy: page(() => import('@/pages/FollowingPage')) },
+              { path: 'liked', lazy: page(() => import('@/pages/LikedPage')) },
+              { path: 'posts/new', lazy: page(() => import('@/pages/PostCreatePage')) },
+              { path: 'posts/:postId/edit', lazy: page(() => import('@/pages/PostEditPage')) },
+              {
+                path: 'profiles/:profileId/edit',
+                lazy: page(() => import('@/pages/ProfileEditPage')),
+              },
+            ],
+          },
           // Design-token reference page, only while developing
           ...(import.meta.env.DEV
             ? [
@@ -45,8 +56,14 @@ export const routes: RouteObject[] = [
       {
         element: <AuthLayout />,
         children: [
-          { path: 'signin', lazy: page(() => import('@/pages/SignInPage')) },
-          { path: 'signup', lazy: page(() => import('@/pages/SignUpPage')) },
+          {
+            // Already signed in? Skip these pages
+            element: <RedirectIfSignedIn />,
+            children: [
+              { path: 'signin', lazy: page(() => import('@/pages/SignInPage')) },
+              { path: 'signup', lazy: page(() => import('@/pages/SignUpPage')) },
+            ],
+          },
         ],
       },
     ],
