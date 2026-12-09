@@ -24,7 +24,7 @@ createRoot(rootElement).render(
     <QueryClientProvider client={queryClient}>
       <App />
       <Suspense fallback={null}>
-        <ReactQueryDevtools buttonPosition="bottom-left" />
+        <ReactQueryDevtools buttonPosition="top-right" />
       </Suspense>
     </QueryClientProvider>
   </StrictMode>,
