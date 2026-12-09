@@ -1,10 +1,8 @@
+import DevFoundationsPage from '@/pages/DevFoundationsPage'
+
+// Temporary: shows the design tokens until routing is added (M1 · routing ticket)
 function App() {
-  return (
-    <main className="placeholder">
-      <h1>Game of Feeds</h1>
-      <p>v2 is being rebuilt with Vite, React and TypeScript.</p>
-    </main>
-  )
+  return <DevFoundationsPage />
 }
 
 export default App

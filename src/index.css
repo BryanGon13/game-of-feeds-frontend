@@ -1,19 +1,121 @@
-/* Temporary base styles until Tailwind and the design tokens are added (M1 ticket) */
-:root {
-  color-scheme: dark;
-  background-color: #0d0c0b;
-  color: #f4eee4;
-  font-family: system-ui, sans-serif;
+@import 'tailwindcss';
+
+/* Fonts are bundled with the app (no request to Google Fonts) */
+@import '@fontsource/cinzel/400.css';
+@import '@fontsource/cinzel/700.css';
+@import '@fontsource-variable/inter';
+
+/*
+ * Design tokens from the Figma "Foundations" board.
+ * Each --color-* becomes Tailwind classes, e.g. --color-surface → bg-surface, text-surface, border-surface.
+ */
+@theme {
+  /* Backgrounds */
+  --color-base: #0d0c0b;
+  --color-surface: #161412;
+  --color-elevated: #211e1a;
+  --color-border-subtle: #2e2a24;
+
+  /* Text */
+  --color-fg: #f4eee4;
+  --color-fg-secondary: #b3a898;
+  --color-fg-muted: #756c61;
+  --color-on-accent: #1a0f08;
+
+  /* Accents */
+  --color-ember: #e2622b;
+  --color-gold: #d9a441;
+
+  /* Houses */
+  --color-stark: #9db4c8;
+  --color-lannister: #b03a2e;
+  --color-targaryen: #e2622b;
+  --color-baratheon: #e7c14a;
+  --color-greyjoy: #4f8a8b;
+  --color-tyrell: #6e9e4f;
+  --color-martell: #c77d1b;
+
+  /* Fonts */
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+
+  /* Radius */
+  --radius-card: 1rem;
+  --radius-panel: 1.5rem;
 }
 
-body {
-  margin: 0;
+/* Text styles: one class per Figma text style */
+@utility text-display-xl {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2.75rem; /* 44px */
+  line-height: 3.25rem; /* 52px */
+  letter-spacing: 1px;
+}
+@utility text-h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.75rem; /* 28px */
+  line-height: 2.25rem; /* 36px */
+  letter-spacing: 0.5px;
+}
+@utility text-h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.25rem; /* 20px */
+  line-height: 1.75rem; /* 28px */
+  letter-spacing: 0.5px;
+}
+@utility text-h3 {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 1rem; /* 16px */
+  line-height: 1.5rem; /* 24px */
+}
+@utility text-body {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 0.875rem; /* 14px */
+  line-height: 1.375rem; /* 22px */
+}
+@utility text-body-medium {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+}
+@utility text-label {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.75rem; /* 12px */
+  line-height: 1rem; /* 16px */
+  letter-spacing: 0.2px;
+}
+@utility text-caption {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 0.75rem;
+  line-height: 1rem;
 }
 
-.placeholder {
-  min-height: 100vh;
-  display: grid;
-  place-content: center;
-  text-align: center;
-  gap: 0.5rem;
+/* Ember → gold gradient used on primary buttons and highlights */
+@utility bg-ember-gold {
+  background-image: linear-gradient(90deg, var(--color-ember), var(--color-gold));
+}
+
+/* Frosted glass panels (carousel caption, post actions, mobile tab bar) */
+@utility glass {
+  background-color: rgb(255 255 255 / 0.08);
+  border: 1px solid rgb(255 255 255 / 0.18);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-base font-sans text-fg antialiased;
+  }
 }
