@@ -5,6 +5,7 @@ import btnStyles from "../../styles/Button.module.css";
 import appStyles from "../../App.module.css";
 import { Form, Button, Image, Col, Row, Container, Alert } from "react-bootstrap";
 import axios from "axios";
+import { useSetCurrentUser } from "../../contexts/CurrentUserContext";
 
 const SignUpForm = () => {
     const [signUpData, setSignUpData] = useState({
@@ -16,6 +17,7 @@ const SignUpForm = () => {
     const { username, password1, password2 } = signUpData;
     const [errors, setErrors] = useState({});
     const history = useHistory();
+    const setCurrentUser = useSetCurrentUser();
 
     const handleChange = (event) => {
         setSignUpData({
@@ -32,10 +34,23 @@ const SignUpForm = () => {
                 signUpData,
                 { withCredentials: true }
             );
-            history.push("/signin");
         } catch (err) {
             console.error("Registration error:", err);
             setErrors(err.response?.data || { non_field_errors: ["Something went wrong."] });
+            return;
+        }
+
+        // The account now exists, so sign the new user straight in
+        try {
+            const { data } = await axios.post("/dj-rest-auth/login/", {
+                username,
+                password: password1,
+            });
+            setCurrentUser(data.user);
+            history.push("/");
+        } catch (err) {
+            // If the automatic sign-in fails, fall back to the sign-in page
+            history.push("/signin");
         }
     };
 
