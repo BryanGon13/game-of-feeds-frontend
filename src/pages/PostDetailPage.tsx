@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router'
 import { ApiError } from '@/api/client'
 import type { Post } from '@/api/schemas'
 import { pillClasses } from '@/components/posts/ActionPill'
+import { LikeButton } from '@/components/posts/LikeButton'
 import { MoreFromAuthor } from '@/components/posts/MoreFromAuthor'
 import { postAlt } from '@/components/posts/postLayout'
 import { ShareButton } from '@/components/posts/ShareButton'
@@ -9,7 +10,7 @@ import { Avatar } from '@/components/ui/Avatar'
 import { Button } from '@/components/ui/Button'
 import { buttonClasses } from '@/components/ui/buttonClasses'
 import { EmptyState } from '@/components/ui/EmptyState'
-import { ChevronLeftIcon, CommentIcon, HeartIcon, ImageIcon } from '@/components/ui/icons'
+import { ChevronLeftIcon, CommentIcon, ImageIcon } from '@/components/ui/icons'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { usePost } from '@/hooks/usePost'
 import { optimizeImage } from '@/lib/cloudinary'
@@ -103,11 +104,7 @@ function PostDetail({ post }: { post: Post }) {
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="flex min-w-0 flex-col gap-6">
           <div className="flex flex-wrap gap-2.5">
-            <span className={pillClasses}>
-              <HeartIcon aria-hidden strokeWidth={1.8} className="size-4.5" />
-              {formatCount(post.likes_count)}
-              <span className="sr-only">likes</span>
-            </span>
+            <LikeButton post={post} variant="pill" />
             <a href="#comments" className={pillClasses}>
               <CommentIcon aria-hidden strokeWidth={1.8} className="size-4.5" />
               {formatCount(post.comments_count)}
