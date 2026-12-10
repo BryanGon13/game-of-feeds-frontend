@@ -17,7 +17,7 @@ describe('routes', () => {
     ['/liked', 'Liked'],
     ['/houses', 'The Great Houses'],
     ['/posts/new', 'New post'],
-    ['/posts/5', 'Post 5'],
+    ['/posts/5', 'Dragonstone at Dusk'],
     ['/posts/5/edit', 'Edit post'],
     ['/profiles/1', 'Profile 1'],
     ['/profiles/1/edit', 'Edit profile'],

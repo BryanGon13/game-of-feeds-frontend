@@ -36,7 +36,7 @@ describe('RequireAuth', () => {
   it.each([
     ['/', 'Feed'],
     ['/houses', 'The Great Houses'],
-    ['/posts/5', 'Post 5'],
+    ['/posts/5', 'Dragonstone at Dusk'],
     ['/profiles/1', 'Profile 1'],
   ])('lets signed-out visitors browse %s', async (path, title) => {
     signedOut()

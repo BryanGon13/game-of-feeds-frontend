@@ -2,6 +2,7 @@ import { Outlet } from 'react-router'
 import { MobileTabBar } from '@/components/layout/MobileTabBar'
 import { MobileTopBar } from '@/components/layout/MobileTopBar'
 import { Sidebar } from '@/components/layout/Sidebar'
+import { Toaster } from '@/components/ui/Toaster'
 
 /**
  * The frame around every app page.
@@ -23,6 +24,7 @@ export function AppLayout() {
       </main>
 
       <MobileTabBar />
+      <Toaster />
     </div>
   )
 }

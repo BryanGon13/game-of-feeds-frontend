@@ -43,7 +43,7 @@ describe('Feed', () => {
       'href',
       '/profiles/2',
     )
-    expect(within(list).getByText('4.6k')).toBeInTheDocument()
+    expect(within(list).getByRole('button', { name: 'Like. 4.6k likes' })).toBeInTheDocument()
     expect(within(list).getByText('230')).toBeInTheDocument()
   })
 

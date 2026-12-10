@@ -1,7 +1,8 @@
 import { Link } from 'react-router'
 import type { Post } from '@/api/schemas'
+import { LikeButton } from '@/components/posts/LikeButton'
 import { Avatar } from '@/components/ui/Avatar'
-import { CommentIcon, HeartIcon } from '@/components/ui/icons'
+import { CommentIcon } from '@/components/ui/icons'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { optimizeImage } from '@/lib/cloudinary'
 import { cn } from '@/lib/cn'
@@ -35,22 +36,14 @@ export function PostCard({ post, priority = false }: { post: Post; priority?: bo
         >
           {post.owner}
         </Link>
-        <dl className="ml-auto flex shrink-0 items-center gap-3 text-caption text-fg-secondary">
-          <div className="flex items-center gap-1">
-            <dt className="sr-only">Likes</dt>
-            <HeartIcon
-              aria-hidden
-              strokeWidth={1.8}
-              className={cn('size-4', post.like_id !== null && 'fill-ember text-ember')}
-            />
-            <dd>{formatCount(post.likes_count)}</dd>
-          </div>
-          <div className="flex items-center gap-1">
-            <dt className="sr-only">Comments</dt>
+        <div className="ml-auto flex shrink-0 items-center gap-3 text-caption text-fg-secondary">
+          <LikeButton post={post} />
+          <span className="flex items-center gap-1">
             <CommentIcon aria-hidden strokeWidth={1.8} className="size-4" />
-            <dd>{formatCount(post.comments_count)}</dd>
-          </div>
-        </dl>
+            {formatCount(post.comments_count)}
+            <span className="sr-only">comments</span>
+          </span>
+        </div>
       </div>
 
       {/* Covers the whole card so it's all clickable; the author link sits above it */}

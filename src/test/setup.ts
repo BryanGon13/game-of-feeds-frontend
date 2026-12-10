@@ -1,6 +1,7 @@
 import '@testing-library/jest-dom/vitest'
 import { cleanup, configure } from '@testing-library/react'
 import { afterAll, afterEach, beforeAll } from 'vitest'
+import { resetToasts } from '@/lib/toast'
 import { server } from '@/test/msw/server'
 
 // Lazy pages + several fake API calls can take over a second when the whole
@@ -37,6 +38,7 @@ beforeAll(() => server.listen({ onUnhandledFrame: 'error' }))
 
 afterEach(() => {
   cleanup() // remove what the last test rendered
+  resetToasts()
   server.resetHandlers() // undo any per-test overrides
 })
 
