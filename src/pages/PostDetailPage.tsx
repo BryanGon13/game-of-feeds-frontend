@@ -5,6 +5,7 @@ import { pillClasses } from '@/components/posts/ActionPill'
 import { CommentsSection } from '@/components/comments/CommentsSection'
 import { LikeButton } from '@/components/posts/LikeButton'
 import { MoreFromAuthor } from '@/components/posts/MoreFromAuthor'
+import { PostOwnerMenu } from '@/components/posts/PostOwnerMenu'
 import { postAlt } from '@/components/posts/postLayout'
 import { ShareButton } from '@/components/posts/ShareButton'
 import { Avatar } from '@/components/ui/Avatar'
@@ -114,6 +115,7 @@ function PostDetail({ post }: { post: Post }) {
               <span className="sr-only">comments</span>
             </a>
             <ShareButton title={heading} url={url} />
+            <PostOwnerMenu post={post} />
           </div>
 
           {post.caption.trim() && (
