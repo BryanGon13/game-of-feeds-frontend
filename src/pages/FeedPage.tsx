@@ -1,11 +1,14 @@
+import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import type { PostFilters } from '@/api/posts'
 import { PostGrid } from '@/components/posts/PostGrid'
+import { SearchBox } from '@/components/posts/SearchBox'
 import { buttonClasses } from '@/components/ui/buttonClasses'
 import { EmptyState } from '@/components/ui/EmptyState'
-import { ImageIcon, UsersIcon } from '@/components/ui/icons'
+import { ImageIcon, SearchIcon, UsersIcon } from '@/components/ui/icons'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/Tabs'
 import { useCurrentUser } from '@/hooks/useCurrentUser'
+import { useDebouncedValue } from '@/hooks/useDebouncedValue'
 import { useInfinitePosts } from '@/hooks/usePosts'
 import { paths } from '@/lib/paths'
 import type { FromState } from '@/lib/redirect'
@@ -25,6 +28,22 @@ export default function FeedPage() {
   const [searchParams, setSearchParams] = useSearchParams()
   const tab = readTab(searchParams.get('tab'))
 
+  // What's in the box updates instantly; the address (and the search) 300ms after typing stops
+  const [text, setText] = useState(() => searchParams.get('q') ?? '')
+  const search = useDebouncedValue(text.trim(), 300)
+  const searchInUrl = searchParams.get('q') ?? ''
+  useEffect(() => {
+    if (search === searchInUrl) return
+    setSearchParams(
+      (params) => {
+        if (search) params.set('q', search)
+        else params.delete('q')
+        return params
+      },
+      { replace: true },
+    )
+  }, [search, searchInUrl, setSearchParams])
+
   function changeTab(value: string) {
     setSearchParams(
       (params) => {
@@ -38,7 +57,10 @@ export default function FeedPage() {
 
   return (
     <div className="mx-auto flex max-w-6xl flex-col gap-6">
-      <h1 className="text-h1 text-fg">Feed</h1>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <h1 className="text-h1 text-fg">Feed</h1>
+        <SearchBox value={text} onChange={setText} />
+      </div>
 
       <Tabs value={tab} onValueChange={changeTab}>
         <TabsList aria-label="Sort the feed">
@@ -50,7 +72,7 @@ export default function FeedPage() {
         </TabsList>
         {tabs.map((item) => (
           <TabsContent key={item.value} value={item.value}>
-            <FeedTab tab={item.value} />
+            <FeedTab tab={item.value} search={searchInUrl} />
           </TabsContent>
         ))}
       </Tabs>
@@ -59,17 +81,16 @@ export default function FeedPage() {
 }
 
 /** The posts for one tab. Radix only shows the active tab, so only that one loads. */
-function FeedTab({ tab }: { tab: Tab }) {
+function FeedTab({ tab, search }: { tab: Tab; search: string }) {
   const { user, isLoading } = useCurrentUser()
   const needsAccount = tab === 'following'
   const profileId = user?.profile_id ?? undefined
 
-  const filters: Omit<PostFilters, 'page'> =
-    tab === 'popular'
-      ? { sort: 'popular' }
-      : tab === 'following'
-        ? { followedByProfileId: profileId }
-        : {}
+  const filters: Omit<PostFilters, 'page'> = {
+    ...(tab === 'popular' && { sort: 'popular' }),
+    ...(tab === 'following' && { followedByProfileId: profileId }),
+    ...(search && { search }),
+  }
   const query = useInfinitePosts(filters, { enabled: !needsAccount || profileId !== undefined })
 
   if (needsAccount && !isLoading && !user) {
@@ -94,7 +115,11 @@ function FeedTab({ tab }: { tab: Tab }) {
       query={query}
       label={`${tabs.find((item) => item.value === tab)!.label} posts`}
       empty={
-        tab === 'following' ? (
+        search ? (
+          <EmptyState icon={SearchIcon} title={`No posts found for “${search}”`}>
+            Try another name, or check the spelling.
+          </EmptyState>
+        ) : tab === 'following' ? (
           <EmptyState icon={UsersIcon} title="Your following feed is quiet">
             Follow people to see their posts here.
           </EmptyState>
