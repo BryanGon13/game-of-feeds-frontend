@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest'
 import { routes } from '@/app/routes'
 import { profile } from '@/test/fixtures'
 import { server } from '@/test/msw/server'
+import { signedOut } from '@/test/auth'
 import { renderWithProviders } from '@/test/render'
 
 function renderApp(path = '/') {
@@ -16,13 +17,6 @@ function renderApp(path = '/') {
 /** The layout loads lazily, so wait for the sidebar before looking inside it */
 async function findSidebar() {
   return screen.findByRole('complementary', { name: 'Sidebar' })
-}
-
-function signedOut() {
-  server.use(
-    http.get('/api/dj-rest-auth/user/', () => new HttpResponse(null, { status: 401 })),
-    http.post('/api/dj-rest-auth/token/refresh/', () => new HttpResponse(null, { status: 401 })),
-  )
 }
 
 describe('Sidebar', () => {

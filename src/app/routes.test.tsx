@@ -2,6 +2,7 @@ import { screen, within } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { describe, expect, it } from 'vitest'
 import { routes } from '@/app/routes'
+import { signedOut } from '@/test/auth'
 import { renderWithProviders } from '@/test/render'
 
 function renderAt(path: string) {
@@ -20,8 +21,6 @@ describe('routes', () => {
     ['/posts/5/edit', 'Edit post'],
     ['/profiles/1', 'Profile 1'],
     ['/profiles/1/edit', 'Edit profile'],
-    ['/signin', 'Welcome back'],
-    ['/signup', 'Join the realm'],
   ])('%s shows the "%s" page', async (path, title) => {
     renderAt(path)
     expect(await screen.findByRole('heading', { level: 1, name: title })).toBeInTheDocument()
@@ -40,7 +39,17 @@ describe('routes', () => {
     expect(screen.getByRole('complementary', { name: 'Sidebar' })).toBeInTheDocument()
   })
 
+  it.each([
+    ['/signin', 'Welcome back'],
+    ['/signup', 'Join the realm'],
+  ])('%s shows the "%s" page when signed out', async (path, title) => {
+    signedOut()
+    renderAt(path)
+    expect(await screen.findByRole('heading', { level: 1, name: title })).toBeInTheDocument()
+  })
+
   it('does not show the sidebar on the sign-in page', async () => {
+    signedOut()
     renderAt('/signin')
     await screen.findByRole('heading', { name: 'Welcome back' })
     expect(screen.queryByRole('complementary', { name: 'Sidebar' })).not.toBeInTheDocument()

@@ -16,9 +16,11 @@ export function useSignOut() {
   return useMutation({
     mutationFn: signOut,
     onSettled: async () => {
+      // Leave first: if we were on a private page (e.g. /liked), forgetting the
+      // user while still there would bounce us to sign in instead of the feed
+      await navigate(paths.home, { replace: true })
       queryClient.removeQueries({ predicate: (q) => q.queryKey[0] !== 'auth' })
       queryClient.setQueryData(queryKeys.currentUser, null)
-      await navigate(paths.home)
     },
   })
 }
