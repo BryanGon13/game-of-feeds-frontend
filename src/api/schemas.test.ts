@@ -14,7 +14,7 @@ describe('API schemas', () => {
     expect(ProfileSchema.parse(profile)).toEqual(profile)
     expect(PostSchema.parse(posts[0])).toEqual(posts[0])
     expect(CommentSchema.parse(comments[0])).toEqual(comments[0])
-    expect(paginatedSchema(PostSchema).parse(paginated(posts)).results).toHaveLength(1)
+    expect(paginatedSchema(PostSchema).parse(paginated(posts)).results).toHaveLength(posts.length)
   })
 
   it('accept a profile with no house (the API leaves house_name out)', () => {
