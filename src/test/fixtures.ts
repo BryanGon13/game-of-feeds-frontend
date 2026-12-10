@@ -81,7 +81,7 @@ export const comments: Comment[] = [
     profile_id: 3,
     profile_image: 'https://res.cloudinary.com/demo/image/upload/tyrion.jpg',
     post: 1,
-    content: 'I drink and I know things.',
+    content: 'Wine first, then wisdom.',
     created_at: '1 hour ago',
     updated_at: '1 hour ago',
   },

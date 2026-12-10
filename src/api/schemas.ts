@@ -70,8 +70,10 @@ export const PostSchema = z.object({
   is_owner: z.boolean(),
   profile_id: z.number(),
   profile_image: z.string(),
+  /** The author's house; null/missing when they haven't picked one */
+  house_name: z.string().nullish(),
   image: z.string(),
-  /** Added by the backend "title" ticket; optional until then */
+  /** Optional; empty string when the author didn't give one */
   title: z.string().optional(),
   caption: z.string(),
   likes: z.array(z.number()),
