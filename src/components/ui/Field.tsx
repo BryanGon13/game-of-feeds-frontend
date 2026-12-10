@@ -11,6 +11,8 @@ type FieldOwnProps = {
   hint?: ReactNode
   /** Shown under the box in red; also marks the box as invalid for screen readers */
   error?: ReactNode
+  /** Keep the label for screen readers but don't show it (when the design has no visible label) */
+  labelHidden?: boolean
 }
 
 function useFieldIds(id?: string) {
@@ -22,6 +24,7 @@ function useFieldIds(id?: string) {
 function FieldWrapper({
   fieldId,
   label,
+  labelHidden = false,
   hint,
   error,
   hintId,
@@ -30,7 +33,7 @@ function FieldWrapper({
 }: FieldOwnProps & { fieldId: string; hintId: string; errorId: string; children: ReactNode }) {
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={fieldId} className="text-label text-fg-secondary">
+      <label htmlFor={fieldId} className={labelHidden ? 'sr-only' : 'text-label text-fg-secondary'}>
         {label}
       </label>
       {children}
@@ -54,6 +57,7 @@ function describedBy(hint: ReactNode, error: ReactNode, hintId: string, errorId:
 
 export function Input({
   label,
+  labelHidden,
   hint,
   error,
   id,
@@ -62,7 +66,7 @@ export function Input({
 }: FieldOwnProps & ComponentProps<'input'>) {
   const { fieldId, hintId, errorId } = useFieldIds(id)
   return (
-    <FieldWrapper {...{ fieldId, label, hint, error, hintId, errorId }}>
+    <FieldWrapper {...{ fieldId, label, labelHidden, hint, error, hintId, errorId }}>
       <input
         id={fieldId}
         aria-invalid={error ? true : undefined}
@@ -76,6 +80,7 @@ export function Input({
 
 export function Textarea({
   label,
+  labelHidden,
   hint,
   error,
   id,
@@ -85,7 +90,7 @@ export function Textarea({
 }: FieldOwnProps & ComponentProps<'textarea'>) {
   const { fieldId, hintId, errorId } = useFieldIds(id)
   return (
-    <FieldWrapper {...{ fieldId, label, hint, error, hintId, errorId }}>
+    <FieldWrapper {...{ fieldId, label, labelHidden, hint, error, hintId, errorId }}>
       <textarea
         id={fieldId}
         rows={rows}

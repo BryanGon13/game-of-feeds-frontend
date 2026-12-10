@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router'
 import { ApiError } from '@/api/client'
 import type { Post } from '@/api/schemas'
 import { pillClasses } from '@/components/posts/ActionPill'
+import { CommentsSection } from '@/components/comments/CommentsSection'
 import { LikeButton } from '@/components/posts/LikeButton'
 import { MoreFromAuthor } from '@/components/posts/MoreFromAuthor'
 import { postAlt } from '@/components/posts/postLayout'
@@ -95,8 +96,10 @@ function PostDetail({ post }: { post: Post }) {
                 House {post.house_name}
               </span>
             )}
-            <span aria-hidden>·</span>
-            <span>{post.created_at}</span>
+            <span className="flex items-center gap-3">
+              <span aria-hidden>·</span>
+              {post.created_at}
+            </span>
           </div>
         </div>
       </header>
@@ -118,6 +121,8 @@ function PostDetail({ post }: { post: Post }) {
               {post.caption}
             </p>
           )}
+
+          <CommentsSection postId={post.id} />
         </div>
 
         <aside aria-label={`More from ${post.owner}`}>
