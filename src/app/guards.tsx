@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Navigate, Outlet, useLocation } from 'react-router'
 import { PageLoader } from '@/components/layout/PageLoader'
 import { useCurrentUser } from '@/hooks/useCurrentUser'
@@ -11,8 +12,13 @@ import { redirectTarget, type FromState } from '@/lib/redirect'
 export function RequireAuth() {
   const { isLoading, isSignedIn } = useCurrentUser()
   const location = useLocation()
+  // Remember if they were signed in on this page (React's "adjust state while rendering" pattern)
+  const [wasSignedIn, setWasSignedIn] = useState(isSignedIn)
+  if (isSignedIn && !wasSignedIn) setWasSignedIn(true)
 
   if (isLoading) return <PageLoader />
+  // They just logged out here: go to the feed, not the sign-in page
+  if (!isSignedIn && wasSignedIn) return <Navigate to={paths.home} replace />
   if (!isSignedIn) {
     const state: FromState = {
       from: { pathname: location.pathname, search: location.search, hash: location.hash },
