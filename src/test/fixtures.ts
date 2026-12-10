@@ -56,6 +56,21 @@ export const posts: Post[] = [
     created_at: '09 Dec 2026',
     updated_at: '09 Dec 2026',
   },
+  {
+    id: 2,
+    owner: 'jon.snow',
+    is_owner: true,
+    profile_id: 1,
+    profile_image: '',
+    image: 'https://res.cloudinary.com/demo/image/upload/the-wall.jpg',
+    caption: 'Cold up here.',
+    likes: [],
+    like_id: 7,
+    likes_count: 1200,
+    comments_count: 84,
+    created_at: '08 Dec 2026',
+    updated_at: '08 Dec 2026',
+  },
 ]
 
 export const comments: Comment[] = [
