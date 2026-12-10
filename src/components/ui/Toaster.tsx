@@ -3,7 +3,7 @@ import { cn } from '@/lib/cn'
 import { dismissToast, useToasts } from '@/lib/toast'
 
 /**
- * Shows toast() messages above the mobile tab bar / bottom-right on desktop.
+ * Shows toast() messages above the mobile tab bar, or bottom-right on desktop.
  * Screen readers announce them: errors right away, the rest politely.
  */
 export function Toaster() {
@@ -17,7 +17,7 @@ export function Toaster() {
             <ToastItem key={item.id} {...item} />
           ))}
       </div>
-      <div role="alert" className="contents">
+      <div aria-live="assertive" className="contents">
         {toasts
           .filter((item) => item.tone === 'error')
           .map((item) => (

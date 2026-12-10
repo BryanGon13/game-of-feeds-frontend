@@ -22,6 +22,8 @@ export type RequestOptions = {
   signal?: AbortSignal
   /** Set to false for requests that must not trigger a token refresh */
   retryOnUnauthorized?: boolean
+  /** Called with 0–1 while a FormData body uploads (fetch can't report this, so XHR is used) */
+  onUploadProgress?: (fraction: number) => void
 }
 
 /** The server answered with an error status (400, 401, 404, 500…) */
@@ -100,16 +102,52 @@ export function refreshSession(): Promise<boolean> {
   return refreshInFlight
 }
 
-async function send(path: string, options: RequestOptions): Promise<Response> {
-  const { method = 'GET', body, query, signal } = options
-  const isFormData = body instanceof FormData
-  const response = await fetch(buildUrl(path, query), {
-    method,
-    credentials: 'include',
-    signal,
-    headers: body !== undefined && !isFormData ? { 'Content-Type': 'application/json' } : undefined,
-    body: body === undefined ? undefined : isFormData ? body : JSON.stringify(body),
+/** Same as fetch, but reports upload progress. Only used for image uploads. */
+function sendWithProgress(
+  url: string,
+  method: string,
+  body: FormData,
+  onProgress: (fraction: number) => void,
+  signal?: AbortSignal,
+): Promise<Response> {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest()
+    xhr.open(method, url)
+    xhr.withCredentials = true
+    xhr.upload.addEventListener('progress', (event) => {
+      if (event.lengthComputable) onProgress(event.loaded / event.total)
+    })
+    xhr.addEventListener('load', () => {
+      onProgress(1)
+      const noBody = xhr.status === 204 || xhr.status === 205
+      resolve(
+        new Response(noBody ? null : xhr.responseText, {
+          status: xhr.status,
+          headers: { 'Content-Type': xhr.getResponseHeader('Content-Type') ?? 'application/json' },
+        }),
+      )
+    })
+    xhr.addEventListener('error', () => reject(new TypeError('Network request failed')))
+    xhr.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError')))
+    signal?.addEventListener('abort', () => xhr.abort())
+    xhr.send(body)
   })
+}
+
+async function send(path: string, options: RequestOptions): Promise<Response> {
+  const { method = 'GET', body, query, signal, onUploadProgress } = options
+  const isFormData = body instanceof FormData
+  const response =
+    isFormData && onUploadProgress
+      ? await sendWithProgress(buildUrl(path, query), method, body, onUploadProgress, signal)
+      : await fetch(buildUrl(path, query), {
+          method,
+          credentials: 'include',
+          signal,
+          headers:
+            body !== undefined && !isFormData ? { 'Content-Type': 'application/json' } : undefined,
+          body: body === undefined ? undefined : isFormData ? body : JSON.stringify(body),
+        })
 
   const canRetry = options.retryOnUnauthorized !== false && path !== REFRESH_PATH
   if (response.status === 401 && canRetry && (await refreshSession())) {

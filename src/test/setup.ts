@@ -15,6 +15,10 @@ globalThis.ResizeObserver ??= class {
   unobserve() {}
   disconnect() {}
 }
+// Image previews use temporary local addresses
+URL.createObjectURL ??= () => 'blob:preview'
+URL.revokeObjectURL ??= () => {}
+
 // Infinite scroll watches for the "Load more" button; tests click it instead
 globalThis.IntersectionObserver ??= class {
   readonly root = null
