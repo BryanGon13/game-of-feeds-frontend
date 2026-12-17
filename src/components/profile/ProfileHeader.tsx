@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { Link } from 'react-router'
 import type { Profile } from '@/api/schemas'
+import { FollowButton } from '@/components/profile/FollowButton'
 import { Avatar } from '@/components/ui/Avatar'
 import { buttonClasses } from '@/components/ui/buttonClasses'
 import { EditIcon } from '@/components/ui/icons'
@@ -55,7 +56,7 @@ export function ProfileHeader({ profile, action }: { profile: Profile; action?: 
             className="shadow-[0_0_0_6px_var(--color-surface)]"
           />
           {action ??
-            (profile.is_owner && (
+            (profile.is_owner ? (
               <Link
                 to={paths.editProfile(profile.id)}
                 className={buttonClasses({ variant: 'ghost', size: 'sm' })}
@@ -63,6 +64,8 @@ export function ProfileHeader({ profile, action }: { profile: Profile; action?: 
                 <EditIcon aria-hidden className="size-4" />
                 Edit profile
               </Link>
+            ) : (
+              <FollowButton profile={profile} />
             ))}
         </div>
 
