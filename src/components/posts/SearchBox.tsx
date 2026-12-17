@@ -48,7 +48,7 @@ export function SearchBox({
             onChange('')
           }
         }}
-        placeholder="Search by username"
+        placeholder="Search posts and people"
         autoComplete="off"
         enterKeyHint="search"
         className="w-full rounded-full border border-border-subtle bg-surface py-2.5 pr-16 pl-10 text-body text-fg placeholder:text-fg-muted transition focus:border-ember/50 focus:ring-2 focus:ring-ember/40 focus:outline-none [&::-webkit-search-cancel-button]:hidden"

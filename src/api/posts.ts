@@ -7,7 +7,7 @@ export type PostFilters = {
   page?: number
   /** "latest" (default) or "popular" (most liked first) */
   sort?: 'latest' | 'popular'
-  /** Matches usernames (and captions once the backend ticket lands) */
+  /** Matches usernames, titles and captions */
   search?: string
   /** Only posts by this profile */
   profileId?: number
@@ -15,7 +15,7 @@ export type PostFilters = {
   followedByProfileId?: number
   /** Only posts this profile has liked */
   likedByProfileId?: number
-  /** Only posts by members of this house (needs the backend house-filter ticket) */
+  /** Only posts by members of this house */
   houseId?: number
 }
 
@@ -53,12 +53,31 @@ function toFormData(input: PostInput): FormData {
   return form
 }
 
-export function createPost(input: PostInput & { image: File }): Promise<Post> {
-  return apiFetch('posts/', { method: 'POST', body: toFormData(input), schema: PostSchema })
+type Progress = { onUploadProgress?: (fraction: number) => void }
+
+export function createPost(
+  input: PostInput & { image: File },
+  { onUploadProgress }: Progress = {},
+): Promise<Post> {
+  return apiFetch('posts/', {
+    method: 'POST',
+    body: toFormData(input),
+    schema: PostSchema,
+    onUploadProgress,
+  })
 }
 
-export function updatePost(id: number, input: PostInput): Promise<Post> {
-  return apiFetch(`posts/${id}/`, { method: 'PUT', body: toFormData(input), schema: PostSchema })
+export function updatePost(
+  id: number,
+  input: PostInput,
+  { onUploadProgress }: Progress = {},
+): Promise<Post> {
+  return apiFetch(`posts/${id}/`, {
+    method: 'PUT',
+    body: toFormData(input),
+    schema: PostSchema,
+    onUploadProgress,
+  })
 }
 
 export function deletePost(id: number): Promise<void> {

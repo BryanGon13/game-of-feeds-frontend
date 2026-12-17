@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import type { PostFilters } from '@/api/posts'
+import { GreatHousesRow } from '@/components/houses/GreatHousesRow'
 import { PostGrid } from '@/components/posts/PostGrid'
 import { SearchBox } from '@/components/posts/SearchBox'
 import { buttonClasses } from '@/components/ui/buttonClasses'
@@ -9,7 +10,9 @@ import { ImageIcon, SearchIcon, UsersIcon } from '@/components/ui/icons'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/Tabs'
 import { useCurrentUser } from '@/hooks/useCurrentUser'
 import { useDebouncedValue } from '@/hooks/useDebouncedValue'
+import { useHouses } from '@/hooks/useHouses'
 import { useInfinitePosts } from '@/hooks/usePosts'
+import { houseSlug } from '@/lib/houses'
 import { paths } from '@/lib/paths'
 import type { FromState } from '@/lib/redirect'
 
@@ -27,6 +30,23 @@ function readTab(value: string | null): Tab {
 export default function FeedPage() {
   const [searchParams, setSearchParams] = useSearchParams()
   const tab = readTab(searchParams.get('tab'))
+
+  // ?house=stark → the house's id, once the list of houses has loaded
+  const houseParam = searchParams.get('house')
+  const { data: houses, isPending: housesLoading } = useHouses()
+  const house = houseParam ? houses?.find((item) => houseSlug(item) === houseParam) : undefined
+  const waitingForHouse = Boolean(houseParam) && housesLoading
+
+  function changeHouse(slug: string | null) {
+    setSearchParams(
+      (params) => {
+        if (slug) params.set('house', slug)
+        else params.delete('house')
+        return params
+      },
+      { replace: true },
+    )
+  }
 
   // What's in the box updates instantly; the address (and the search) 300ms after typing stops
   const [text, setText] = useState(() => searchParams.get('q') ?? '')
@@ -62,6 +82,8 @@ export default function FeedPage() {
         <SearchBox value={text} onChange={setText} />
       </div>
 
+      <GreatHousesRow selected={house ? houseParam : null} onSelect={changeHouse} />
+
       <Tabs value={tab} onValueChange={changeTab}>
         <TabsList aria-label="Sort the feed">
           {tabs.map((item) => (
@@ -72,7 +94,12 @@ export default function FeedPage() {
         </TabsList>
         {tabs.map((item) => (
           <TabsContent key={item.value} value={item.value}>
-            <FeedTab tab={item.value} search={searchInUrl} />
+            <FeedTab
+              tab={item.value}
+              search={searchInUrl}
+              house={house ? { id: house.id, name: house.name } : undefined}
+              waiting={waitingForHouse}
+            />
           </TabsContent>
         ))}
       </Tabs>
@@ -81,7 +108,17 @@ export default function FeedPage() {
 }
 
 /** The posts for one tab. Radix only shows the active tab, so only that one loads. */
-function FeedTab({ tab, search }: { tab: Tab; search: string }) {
+function FeedTab({
+  tab,
+  search,
+  house,
+  waiting,
+}: {
+  tab: Tab
+  search: string
+  house?: { id: number; name: string }
+  waiting: boolean
+}) {
   const { user, isLoading } = useCurrentUser()
   const needsAccount = tab === 'following'
   const profileId = user?.profile_id ?? undefined
@@ -90,8 +127,11 @@ function FeedTab({ tab, search }: { tab: Tab; search: string }) {
     ...(tab === 'popular' && { sort: 'popular' }),
     ...(tab === 'following' && { followedByProfileId: profileId }),
     ...(search && { search }),
+    ...(house && { houseId: house.id }),
   }
-  const query = useInfinitePosts(filters, { enabled: !needsAccount || profileId !== undefined })
+  const query = useInfinitePosts(filters, {
+    enabled: !waiting && (!needsAccount || profileId !== undefined),
+  })
 
   if (needsAccount && !isLoading && !user) {
     const state: FromState = { from: { pathname: paths.home, search: '?tab=following', hash: '' } }
@@ -115,7 +155,11 @@ function FeedTab({ tab, search }: { tab: Tab; search: string }) {
       query={query}
       label={`${tabs.find((item) => item.value === tab)!.label} posts`}
       empty={
-        search ? (
+        house && !search ? (
+          <EmptyState icon={ImageIcon} title={`No posts from House ${house.name} yet`}>
+            Pick another house, or be the first to post for them.
+          </EmptyState>
+        ) : search ? (
           <EmptyState icon={SearchIcon} title={`No posts found for “${search}”`}>
             Try another name, or check the spelling.
           </EmptyState>
