@@ -32,7 +32,7 @@ export function PostCard({ post, priority = false }: { post: Post; priority?: bo
         <Avatar src={post.profile_image} name={post.owner} size="xs" />
         <Link
           to={paths.profile(post.profile_id)}
-          className="relative z-10 min-w-0 truncate text-caption text-fg-secondary hover:text-fg focus-visible:outline-2 focus-visible:outline-ember"
+          className="relative z-10 -my-1 min-w-0 truncate py-1 text-caption pointer-coarse:-my-3 pointer-coarse:py-3 text-fg-secondary hover:text-fg focus-visible:outline-2 focus-visible:outline-ember"
         >
           {post.owner}
         </Link>

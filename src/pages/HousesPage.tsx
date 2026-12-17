@@ -86,7 +86,11 @@ function HouseCard({ house, isMine }: { house: House; isMine: boolean }) {
         </span>
         <span className="flex flex-col">
           <span className="font-display text-h3 text-fg">House {house.name}</span>
-          {isMine && <span className="text-caption text-(--house)">Your house</span>}
+          {isMine && (
+            <span className="text-caption text-[color-mix(in_srgb,var(--house)_65%,var(--color-fg))]">
+              Your house
+            </span>
+          )}
         </span>
       </span>
 

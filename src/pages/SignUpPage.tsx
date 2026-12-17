@@ -96,7 +96,7 @@ export default function SignUpPage() {
         <Link
           to={paths.signIn}
           state={location.state}
-          className="text-gold underline-offset-4 hover:underline"
+          className="text-gold underline underline-offset-4 hover:text-fg"
         >
           Sign in
         </Link>

@@ -75,7 +75,7 @@ export function ProfileHeader({ profile, action }: { profile: Profile; action?: 
             {profile.house_name && (
               <span
                 style={{ '--house': color } as CSSProperties}
-                className="rounded-full border border-(--house)/60 bg-(--house)/12 px-3 py-0.5 text-caption text-(--house)"
+                className="rounded-full border border-(--house)/60 bg-(--house)/12 px-3 py-0.5 text-caption text-[color-mix(in_srgb,var(--house)_65%,var(--color-fg))]"
               >
                 House {profile.house_name}
               </span>

@@ -43,7 +43,7 @@ function FieldWrapper({
         </p>
       )}
       {error && (
-        <p id={errorId} role="alert" className="text-caption text-lannister">
+        <p id={errorId} role="alert" className="text-caption text-danger">
           {error}
         </p>
       )}

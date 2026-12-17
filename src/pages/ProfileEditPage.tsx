@@ -144,7 +144,7 @@ function ProfileForm({ profile }: { profile: Profile }) {
             />
           </label>
           {pictureError ? (
-            <p id={`${pictureId}-error`} role="alert" className="text-caption text-lannister">
+            <p id={`${pictureId}-error`} role="alert" className="text-caption text-danger">
               {pictureError}
             </p>
           ) : (
