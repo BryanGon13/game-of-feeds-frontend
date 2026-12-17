@@ -16,9 +16,27 @@ export const currentUser: User = {
 }
 
 export const houses: House[] = [
-  { id: 1, name: 'Stark', description: 'Winter is coming.' },
-  { id: 2, name: 'Lannister', description: 'Hear me roar!' },
-  { id: 3, name: 'Targaryen', description: 'Fire and blood.' },
+  {
+    id: 1,
+    name: 'Stark',
+    description: 'The north remembers the cold.',
+    members_count: 12,
+    posts_count: 340,
+  },
+  {
+    id: 2,
+    name: 'Lannister',
+    description: 'Gold, lions and long memories.',
+    members_count: 1,
+    posts_count: 2,
+  },
+  {
+    id: 3,
+    name: 'Targaryen',
+    description: 'Ash, embers and old dragons.',
+    members_count: 0,
+    posts_count: 0,
+  },
 ]
 
 export const profile: Profile = {
