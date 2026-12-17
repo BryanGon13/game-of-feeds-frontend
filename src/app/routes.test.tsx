@@ -19,7 +19,7 @@ describe('routes', () => {
     ['/posts/new', 'New post'],
     ['/posts/5', 'Dragonstone at Dusk'],
     ['/posts/5/edit', 'Edit post'],
-    ['/profiles/1', 'Profile 1'],
+    ['/profiles/1', 'Jon Snow'],
     ['/profiles/1/edit', 'Edit profile'],
   ])('%s shows the "%s" page', async (path, title) => {
     renderAt(path)

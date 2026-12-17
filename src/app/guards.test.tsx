@@ -37,7 +37,7 @@ describe('RequireAuth', () => {
     ['/', 'Feed'],
     ['/houses', 'The Great Houses'],
     ['/posts/5', 'Dragonstone at Dusk'],
-    ['/profiles/1', 'Profile 1'],
+    ['/profiles/1', 'Jon Snow'],
   ])('lets signed-out visitors browse %s', async (path, title) => {
     signedOut()
     renderAt(path)

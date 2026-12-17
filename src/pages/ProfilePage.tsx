@@ -1,12 +1,50 @@
-import { useParams } from 'react-router'
-import { PagePlaceholder } from '@/components/layout/PagePlaceholder'
+import { Link, useParams } from 'react-router'
+import { ApiError } from '@/api/client'
+import { ProfileHeader, ProfileHeaderSkeleton } from '@/components/profile/ProfileHeader'
+import { Button } from '@/components/ui/Button'
+import { buttonClasses } from '@/components/ui/buttonClasses'
+import { EmptyState } from '@/components/ui/EmptyState'
+import { UserIcon } from '@/components/ui/icons'
+import { useProfile } from '@/hooks/useProfile'
+import { paths } from '@/lib/paths'
 
 export default function ProfilePage() {
-  const { profileId } = useParams()
+  const profileId = Number(useParams().profileId)
+  const valid = Number.isInteger(profileId) && profileId > 0
+  const { data: profile, isPending, error, refetch } = useProfile(valid ? profileId : null)
+
+  if (!valid || (error instanceof ApiError && error.status === 404)) {
+    return (
+      <div className="mx-auto max-w-6xl">
+        <EmptyState
+          icon={UserIcon}
+          title="This profile doesn't exist"
+          action={
+            <Link to={paths.home} className={buttonClasses({})}>
+              Explore the feed
+            </Link>
+          }
+        >
+          The account may have been deleted, or the link is wrong.
+        </EmptyState>
+      </div>
+    )
+  }
+
+  if (error) {
+    return (
+      <div role="alert" className="flex flex-col items-center gap-4 py-14 text-center">
+        <p className="text-body text-fg-secondary">We couldn't load this profile.</p>
+        <Button variant="ghost" onClick={() => void refetch()}>
+          Try again
+        </Button>
+      </div>
+    )
+  }
+
   return (
-    <PagePlaceholder
-      title={`Profile ${profileId}`}
-      ticket="Build the profile header with cover, house badge and stats"
-    />
+    <div className="mx-auto flex max-w-6xl flex-col gap-10">
+      {isPending ? <ProfileHeaderSkeleton /> : <ProfileHeader profile={profile} />}
+    </div>
   )
 }
