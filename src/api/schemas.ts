@@ -40,6 +40,9 @@ export const HouseSchema = z.object({
   id: z.number(),
   name: z.string(),
   description: z.string(),
+  /** Added by the backend "house counts" change; missing on older deploys */
+  members_count: z.number().nullish(),
+  posts_count: z.number().nullish(),
 })
 export type House = z.infer<typeof HouseSchema>
 
