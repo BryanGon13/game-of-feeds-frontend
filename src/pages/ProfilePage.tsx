@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router'
 import { ApiError } from '@/api/client'
+import { HighlightsCarousel } from '@/components/profile/HighlightsCarousel'
 import { ProfileHeader, ProfileHeaderSkeleton } from '@/components/profile/ProfileHeader'
 import { Button } from '@/components/ui/Button'
 import { buttonClasses } from '@/components/ui/buttonClasses'
@@ -44,7 +45,14 @@ export default function ProfilePage() {
 
   return (
     <div className="mx-auto flex max-w-6xl flex-col gap-10">
-      {isPending ? <ProfileHeaderSkeleton /> : <ProfileHeader profile={profile} />}
+      {isPending ? (
+        <ProfileHeaderSkeleton />
+      ) : (
+        <>
+          <ProfileHeader profile={profile} />
+          <HighlightsCarousel profileId={profile.id} name={profile.display_name || profile.owner} />
+        </>
+      )}
     </div>
   )
 }
