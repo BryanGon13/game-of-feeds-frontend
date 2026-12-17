@@ -24,7 +24,8 @@ describe('Post page', () => {
     ).toBeInTheDocument()
     expect(screen.getByRole('img', { name: 'Dragonstone at Dusk — by daenerys' })).toBeVisible()
     const article = screen.getByRole('article')
-    expect(within(article).getByRole('link', { name: 'daenerys' })).toHaveAttribute(
+    // The first link is in the hero; "More from daenerys" links to the profile too
+    expect(within(article).getAllByRole('link', { name: 'daenerys' })[0]).toHaveAttribute(
       'href',
       '/profiles/2',
     )

@@ -1,4 +1,5 @@
-import { useEffect, useEffectEvent, useRef, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
+import { LoadMore } from '@/components/posts/LoadMore'
 import { PostCard, PostCardSkeleton } from '@/components/posts/PostCard'
 import { toColumns } from '@/components/posts/postLayout'
 import { Button } from '@/components/ui/Button'
@@ -67,38 +68,12 @@ export function PostGrid({
       </ul>
 
       {hasNextPage && (
-        <LoadMore loading={isFetchingNextPage} onLoadMore={() => void fetchNextPage()} />
+        <LoadMore
+          label="Load more posts"
+          loading={isFetchingNextPage}
+          onLoadMore={() => void fetchNextPage()}
+        />
       )}
     </section>
-  )
-}
-
-/**
- * Loads the next page automatically when it scrolls into view (with some head start).
- * It's also a real button, for keyboards and as a fallback.
- */
-function LoadMore({ loading, onLoadMore }: { loading: boolean; onLoadMore: () => void }) {
-  const ref = useRef<HTMLDivElement>(null)
-  const loadMore = useEffectEvent(onLoadMore)
-
-  useEffect(() => {
-    const element = ref.current
-    if (!element || loading || typeof IntersectionObserver === 'undefined') return
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting) loadMore()
-      },
-      { rootMargin: '800px 0px' },
-    )
-    observer.observe(element)
-    return () => observer.disconnect()
-  }, [loading])
-
-  return (
-    <div ref={ref} className="flex justify-center pt-8">
-      <Button variant="subtle" loading={loading} onClick={onLoadMore}>
-        {loading ? 'Loading more…' : 'Load more posts'}
-      </Button>
-    </div>
   )
 }
