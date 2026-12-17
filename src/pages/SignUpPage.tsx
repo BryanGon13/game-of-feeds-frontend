@@ -1,3 +1,4 @@
+import { PageTitle } from '@/components/layout/PageTitle'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
@@ -54,6 +55,7 @@ export default function SignUpPage() {
 
   return (
     <section className="flex flex-col gap-8">
+      <PageTitle title="Sign up" />
       <header className="flex flex-col gap-2">
         <h1 className="text-h1 text-fg">Join the realm</h1>
         <p className="text-body text-fg-secondary">

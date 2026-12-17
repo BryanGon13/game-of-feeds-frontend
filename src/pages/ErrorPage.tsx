@@ -1,3 +1,4 @@
+import { PageTitle } from '@/components/layout/PageTitle'
 import { isRouteErrorResponse, Link, useRouteError } from 'react-router'
 import { Button } from '@/components/ui/Button'
 import { buttonClasses } from '@/components/ui/buttonClasses'
@@ -15,6 +16,7 @@ export default function ErrorPage() {
 
   return (
     <main id="main" className="grid min-h-dvh place-content-center p-6">
+      <PageTitle title="Something went wrong" />
       <div className="flex max-w-md flex-col items-center gap-4 text-center">
         <span className="grid size-16 place-items-center rounded-full bg-elevated text-gold">
           <CrownIcon aria-hidden strokeWidth={1.6} className="size-8" />

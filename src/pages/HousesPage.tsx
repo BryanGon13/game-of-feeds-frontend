@@ -1,3 +1,4 @@
+import { PageTitle } from '@/components/layout/PageTitle'
 import type { CSSProperties } from 'react'
 import { Link } from 'react-router'
 import type { House } from '@/api/schemas'
@@ -23,6 +24,7 @@ export default function HousesPage() {
 
   return (
     <div className="mx-auto flex max-w-6xl flex-col gap-6">
+      <PageTitle title="The Great Houses" />
       <div className="flex flex-col gap-1.5">
         <h1 className="text-h1 text-fg">The Great Houses</h1>
         <p className="text-body text-fg-secondary">

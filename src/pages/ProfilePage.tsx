@@ -1,3 +1,4 @@
+import { PageTitle } from '@/components/layout/PageTitle'
 import { Link, useParams } from 'react-router'
 import { ApiError } from '@/api/client'
 import { HighlightsCarousel } from '@/components/profile/HighlightsCarousel'
@@ -18,6 +19,7 @@ export default function ProfilePage() {
   if (!valid || (error instanceof ApiError && error.status === 404)) {
     return (
       <div className="mx-auto max-w-6xl">
+        <PageTitle title="Profile not found" />
         <EmptyState
           icon={UserIcon}
           title="This profile doesn't exist"
@@ -46,6 +48,7 @@ export default function ProfilePage() {
 
   return (
     <div className="mx-auto flex max-w-6xl flex-col gap-10">
+      <PageTitle title={profile ? profile.display_name || profile.owner : undefined} />
       {isPending ? (
         <ProfileHeaderSkeleton />
       ) : (

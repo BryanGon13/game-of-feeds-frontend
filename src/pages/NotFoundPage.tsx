@@ -1,3 +1,4 @@
+import { PageTitle } from '@/components/layout/PageTitle'
 import { Link } from 'react-router'
 import { buttonClasses } from '@/components/ui/buttonClasses'
 import { paths } from '@/lib/paths'
@@ -5,6 +6,7 @@ import { paths } from '@/lib/paths'
 export default function NotFoundPage() {
   return (
     <section className="mx-auto flex min-h-[60vh] max-w-lg flex-col items-center justify-center gap-4 text-center">
+      <PageTitle title="Page not found" />
       <p aria-hidden className="font-display text-[7rem] leading-none text-gold/25">
         404
       </p>

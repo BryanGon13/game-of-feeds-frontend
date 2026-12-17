@@ -1,3 +1,4 @@
+import { PageTitle } from '@/components/layout/PageTitle'
 import { useNavigate } from 'react-router'
 import { PostEditor } from '@/components/posts/PostEditor'
 import { useCreatePost } from '@/hooks/usePostMutations'
@@ -10,6 +11,7 @@ export default function PostCreatePage() {
 
   return (
     <div className="mx-auto flex max-w-6xl flex-col gap-6">
+      <PageTitle title="New post" />
       <div className="flex flex-col gap-1.5">
         <h1 className="text-h1 text-fg">New post</h1>
         <p className="text-body text-fg-secondary">

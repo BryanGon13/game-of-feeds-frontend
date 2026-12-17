@@ -2,7 +2,10 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#0d0c0b" />
     <meta
@@ -10,6 +13,24 @@
       content="Game of Feeds: a Game of Thrones themed social network. Share posts, pick your house, follow your allies."
     />
     <title>Game of Feeds</title>
+
+    <!-- Link previews (LinkedIn, WhatsApp, Slack, X…). Image URLs must be absolute. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Game of Feeds" />
+    <meta property="og:title" content="Game of Feeds" />
+    <meta
+      property="og:description"
+      content="A Game of Thrones themed social network: share posts, pick your house and follow your allies across the realm."
+    />
+    <meta property="og:url" content="https://game-of-feeds-phi.vercel.app/" />
+    <meta property="og:image" content="https://game-of-feeds-phi.vercel.app/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Game of Feeds: share posts, pick your house and follow your allies"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
     <div id="root"></div>

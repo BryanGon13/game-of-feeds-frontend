@@ -1,3 +1,4 @@
+import { PageTitle } from '@/components/layout/PageTitle'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
@@ -37,6 +38,7 @@ export default function SignInPage() {
 
   return (
     <section className="flex flex-col gap-8">
+      <PageTitle title="Sign in" />
       <header className="flex flex-col gap-2">
         <h1 className="text-h1 text-fg">Welcome back</h1>
         <p className="text-body text-fg-secondary">Sign in to post, like and follow.</p>

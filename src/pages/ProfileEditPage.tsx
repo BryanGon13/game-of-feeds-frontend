@@ -1,3 +1,4 @@
+import { PageTitle } from '@/components/layout/PageTitle'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useEffect, useId, useState } from 'react'
 import { useForm } from 'react-hook-form'
@@ -37,6 +38,7 @@ export default function ProfileEditPage() {
 
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-6">
+      <PageTitle title="Edit profile" />
       <h1 className="text-h1 text-fg">Edit profile</h1>
       {isPending ? (
         <output aria-label="Loading profile" className="flex flex-col gap-5">

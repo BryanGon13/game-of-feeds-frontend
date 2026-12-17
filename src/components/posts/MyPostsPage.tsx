@@ -1,3 +1,4 @@
+import { PageTitle } from '@/components/layout/PageTitle'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import type { PostFilters } from '@/api/posts'
@@ -33,6 +34,7 @@ export function MyPostsPage({
 
   return (
     <div className="mx-auto flex max-w-6xl flex-col gap-6">
+      <PageTitle title={title} />
       <div className="flex flex-col gap-1.5">
         <h1 className="text-h1 text-fg">{title}</h1>
         <p className="text-body text-fg-secondary">

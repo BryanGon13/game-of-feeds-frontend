@@ -1,3 +1,4 @@
+import { PageTitle } from '@/components/layout/PageTitle'
 import { Link, useParams } from 'react-router'
 import { ApiError } from '@/api/client'
 import type { Post } from '@/api/schemas'
@@ -35,6 +36,15 @@ export default function PostDetailPage() {
         Back to feed
       </Link>
 
+      <PageTitle
+        title={
+          isMissing
+            ? 'Post not found'
+            : post
+              ? post.title?.trim() || `A post by ${post.owner}`
+              : undefined
+        }
+      />
       {isMissing ? (
         <EmptyState
           icon={ImageIcon}
