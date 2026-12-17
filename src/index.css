@@ -112,6 +112,13 @@
   border: 1px solid rgb(255 255 255 / 0.18);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
+
+  /* Phones: a lighter blur and a slightly more solid fill keep scrolling smooth */
+  @media (max-width: 1023px) {
+    background-color: rgb(30 27 24 / 0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
 }
 
 @layer base {

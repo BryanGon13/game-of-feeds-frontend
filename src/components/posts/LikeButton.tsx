@@ -14,7 +14,7 @@ type Variant = 'pill' | 'compact'
 const variants: Record<Variant, string> = {
   pill: pillClasses,
   compact:
-    'relative z-10 -my-1 -ml-1.5 inline-flex items-center gap-1 rounded-full px-1.5 py-1 text-caption text-fg-secondary transition hover:text-fg focus-visible:outline-2 focus-visible:outline-ember aria-disabled:cursor-not-allowed',
+    'relative z-10 -my-1 -ml-1.5 inline-flex items-center gap-1 rounded-full px-1.5 py-1 pointer-coarse:-my-3 pointer-coarse:px-3 pointer-coarse:py-3 text-caption text-fg-secondary transition hover:text-fg focus-visible:outline-2 focus-visible:outline-ember aria-disabled:cursor-not-allowed',
 }
 
 /**

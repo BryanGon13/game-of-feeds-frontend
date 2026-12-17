@@ -41,7 +41,7 @@ function ToastItem({ id, message, tone }: { id: number; message: string; tone: s
         type="button"
         aria-label="Dismiss"
         onClick={() => dismissToast(id)}
-        className="grid size-7 place-items-center rounded-full text-fg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ember"
+        className="grid size-7 place-items-center pointer-coarse:size-11 rounded-full text-fg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ember"
       >
         <CloseIcon aria-hidden className="size-4" />
       </button>

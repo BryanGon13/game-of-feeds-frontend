@@ -38,7 +38,7 @@ export function CommentItem({ comment }: { comment: Comment }) {
             <DropdownMenu>
               <DropdownMenuTrigger
                 aria-label="Comment options"
-                className="ml-auto grid size-8 place-items-center rounded-full text-fg-muted hover:bg-elevated hover:text-fg focus-visible:outline-2 focus-visible:outline-ember"
+                className="ml-auto grid size-8 place-items-center pointer-coarse:size-11 rounded-full text-fg-muted hover:bg-elevated hover:text-fg focus-visible:outline-2 focus-visible:outline-ember"
               >
                 <MoreIcon aria-hidden className="size-4.5" />
               </DropdownMenuTrigger>

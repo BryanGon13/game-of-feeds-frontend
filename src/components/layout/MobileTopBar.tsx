@@ -26,7 +26,7 @@ export function MobileTopBar() {
           aria-label="Log out"
           disabled={signOut.isPending}
           onClick={() => signOut.mutate()}
-          className="-mr-2 grid size-10 place-items-center rounded-full text-fg-secondary transition-colors hover:bg-elevated hover:text-fg focus-visible:outline-2 focus-visible:outline-ember disabled:opacity-50"
+          className="-mr-2 grid size-11 place-items-center rounded-full text-fg-secondary transition-colors hover:bg-elevated hover:text-fg focus-visible:outline-2 focus-visible:outline-ember disabled:opacity-50"
         >
           <LogOutIcon aria-hidden strokeWidth={1.8} className="size-5.5" />
         </button>
