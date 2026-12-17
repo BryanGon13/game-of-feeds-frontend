@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { trackRequest } from '@/lib/serverWake'
 
 /**
  * The one place the app talks to the Django API.
@@ -167,7 +168,14 @@ export async function apiFetch(
   path: string,
   options: RequestOptions & { schema?: z.ZodType } = {},
 ): Promise<unknown> {
-  const response = await send(path, options)
+  // Uploads are slow because of their size, not because the server is asleep
+  const finish = options.onUploadProgress ? () => {} : trackRequest()
+  let response: Response
+  try {
+    response = await send(path, options)
+  } finally {
+    finish()
+  }
   const data = await readBody(response)
 
   if (!response.ok) throw new ApiError(response.status, data)

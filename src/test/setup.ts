@@ -1,6 +1,7 @@
 import '@testing-library/jest-dom/vitest'
 import { cleanup, configure } from '@testing-library/react'
 import { afterAll, afterEach, beforeAll } from 'vitest'
+import { resetServerWake } from '@/lib/serverWake'
 import { resetToasts } from '@/lib/toast'
 import { server } from '@/test/msw/server'
 
@@ -43,6 +44,7 @@ beforeAll(() => server.listen({ onUnhandledFrame: 'error' }))
 afterEach(() => {
   cleanup() // remove what the last test rendered
   resetToasts()
+  resetServerWake()
   server.resetHandlers() // undo any per-test overrides
 })
 
