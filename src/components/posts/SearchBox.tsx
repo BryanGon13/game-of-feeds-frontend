@@ -61,7 +61,7 @@ export function SearchBox({
             onChange('')
             input.current?.focus()
           }}
-          className="absolute top-1/2 right-2 grid size-8 -translate-y-1/2 place-items-center rounded-full text-fg-muted hover:bg-elevated hover:text-fg focus-visible:outline-2 focus-visible:outline-ember"
+          className="absolute top-1/2 right-1.5 grid size-8 -translate-y-1/2 pointer-coarse:size-10 place-items-center rounded-full text-fg-muted hover:bg-elevated hover:text-fg focus-visible:outline-2 focus-visible:outline-ember"
         >
           <CloseIcon aria-hidden className="size-4" />
         </button>

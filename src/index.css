@@ -19,7 +19,8 @@
   /* Text */
   --color-fg: #f4eee4;
   --color-fg-secondary: #b3a898;
-  --color-fg-muted: #756c61;
+  /* Brightened from #756c61 so small grey text passes WCAG AA (4.5:1) on every surface */
+  --color-fg-muted: #8f8577;
   --color-on-accent: #1a0f08;
 
   /* Accents */
@@ -29,6 +30,8 @@
   /* Houses */
   --color-stark: #9db4c8;
   --color-lannister: #b03a2e;
+  /* Error text: Lannister red is too dark for small text on our backgrounds */
+  --color-danger: #e86a58;
   --color-targaryen: #e2622b;
   --color-baratheon: #e7c14a;
   --color-greyjoy: #4f8a8b;
@@ -109,6 +112,13 @@
   border: 1px solid rgb(255 255 255 / 0.18);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
+
+  /* Phones: a lighter blur and a slightly more solid fill keep scrolling smooth */
+  @media (max-width: 1023px) {
+    background-color: rgb(30 27 24 / 0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
 }
 
 @layer base {

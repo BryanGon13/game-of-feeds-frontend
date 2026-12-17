@@ -42,7 +42,11 @@ export function CommentsSection({ postId }: { postId: number }) {
         <CommentForm label="Add a comment" submitLabel="Post" onSubmit={add.mutateAsync} />
       ) : (
         <p className="rounded-card border border-border-subtle bg-surface px-4 py-3 text-body text-fg-secondary">
-          <Link to={paths.signIn} state={from} className="text-gold hover:underline">
+          <Link
+            to={paths.signIn}
+            state={from}
+            className="text-gold underline underline-offset-4 hover:text-fg"
+          >
             Sign in
           </Link>{' '}
           to join the conversation.

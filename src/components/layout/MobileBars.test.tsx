@@ -97,3 +97,15 @@ describe('Mobile tab bar', () => {
     )
   })
 })
+
+describe('Skip link', () => {
+  it('is the first thing to tab to and jumps to the page content', async () => {
+    const { user } = renderApp()
+    await screen.findByRole('heading', { level: 1, name: 'Feed' })
+    await user.tab()
+    const skip = screen.getByRole('link', { name: 'Skip to content' })
+    expect(skip).toHaveFocus()
+    expect(skip).toHaveAttribute('href', '#main')
+    expect(document.getElementById('main')).toBeInTheDocument()
+  })
+})

@@ -1,3 +1,4 @@
+import { PageTitle } from '@/components/layout/PageTitle'
 import type { CSSProperties } from 'react'
 import { Link } from 'react-router'
 import type { House } from '@/api/schemas'
@@ -23,6 +24,7 @@ export default function HousesPage() {
 
   return (
     <div className="mx-auto flex max-w-6xl flex-col gap-6">
+      <PageTitle title="The Great Houses" />
       <div className="flex flex-col gap-1.5">
         <h1 className="text-h1 text-fg">The Great Houses</h1>
         <p className="text-body text-fg-secondary">
@@ -86,7 +88,11 @@ function HouseCard({ house, isMine }: { house: House; isMine: boolean }) {
         </span>
         <span className="flex flex-col">
           <span className="font-display text-h3 text-fg">House {house.name}</span>
-          {isMine && <span className="text-caption text-(--house)">Your house</span>}
+          {isMine && (
+            <span className="text-caption text-[color-mix(in_srgb,var(--house)_65%,var(--color-fg))]">
+              Your house
+            </span>
+          )}
         </span>
       </span>
 

@@ -1,3 +1,4 @@
+import { PageTitle } from '@/components/layout/PageTitle'
 import { Link, useNavigate, useParams } from 'react-router'
 import { PostEditor } from '@/components/posts/PostEditor'
 import { buttonClasses } from '@/components/ui/buttonClasses'
@@ -18,6 +19,7 @@ export default function PostEditPage() {
 
   return (
     <div className="mx-auto flex max-w-6xl flex-col gap-6">
+      <PageTitle title="Edit post" />
       <h1 className="text-h1 text-fg">Edit post</h1>
       {isPending ? (
         <output aria-label="Loading post" className="grid gap-8 lg:grid-cols-[1.3fr_1fr]">

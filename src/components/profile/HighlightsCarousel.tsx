@@ -118,7 +118,7 @@ export function HighlightsCarousel({ profileId, name }: { profileId: number; nam
             aria-label={`Go to highlight ${index + 1}`}
             aria-current={index === active ? 'true' : undefined}
             onClick={() => go(index)}
-            className="grid size-6 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-ember"
+            className="grid size-6 place-items-center rounded-full pointer-coarse:size-11 focus-visible:outline-2 focus-visible:outline-ember"
           >
             <span
               aria-hidden
@@ -237,7 +237,7 @@ function ArrowButton({
       type="button"
       aria-label={label}
       onClick={onClick}
-      className="glass grid size-10 place-items-center rounded-full text-fg transition hover:bg-white/12 focus-visible:outline-2 focus-visible:outline-ember"
+      className="glass grid size-10 place-items-center pointer-coarse:size-11 rounded-full text-fg transition hover:bg-white/12 focus-visible:outline-2 focus-visible:outline-ember"
     >
       {children}
     </button>

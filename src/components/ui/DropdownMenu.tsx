@@ -41,7 +41,7 @@ export function DropdownMenuItem({ className, danger = false, ...props }: ItemPr
       className={cn(
         'flex cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 text-body outline-none select-none',
         'data-highlighted:bg-surface data-disabled:pointer-events-none data-disabled:opacity-50',
-        danger ? 'text-lannister' : 'text-fg',
+        danger ? 'text-danger' : 'text-fg',
         className,
       )}
       {...props}
