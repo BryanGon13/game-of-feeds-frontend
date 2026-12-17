@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router'
 import { ApiError } from '@/api/client'
 import { HighlightsCarousel } from '@/components/profile/HighlightsCarousel'
 import { ProfileHeader, ProfileHeaderSkeleton } from '@/components/profile/ProfileHeader'
+import { ProfilePostsGrid } from '@/components/profile/ProfilePostsGrid'
 import { Button } from '@/components/ui/Button'
 import { buttonClasses } from '@/components/ui/buttonClasses'
 import { EmptyState } from '@/components/ui/EmptyState'
@@ -51,6 +52,11 @@ export default function ProfilePage() {
         <>
           <ProfileHeader profile={profile} />
           <HighlightsCarousel profileId={profile.id} name={profile.display_name || profile.owner} />
+          <ProfilePostsGrid
+            profileId={profile.id}
+            name={profile.display_name || profile.owner}
+            isOwner={profile.is_owner}
+          />
         </>
       )}
     </div>
